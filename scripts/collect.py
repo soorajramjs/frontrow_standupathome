@@ -19,6 +19,8 @@ from pool import DATA  # build data lives in this project's data/ folder (kept o
 RAW = DATA / "raw"
 VIDEOS = DATA / "videos.json"
 PER_COMIC = 10
+BLOCK_WAIT_MIN = 30  # wait this long after YouTube blocks the IP
+BLOCK_RETRIES = 8  # consecutive blocks before giving up (about 4 hours)
 
 # match = lowercase substrings that must appear in the channel name (None = any channel)
 COMICS = [
@@ -100,7 +102,10 @@ def fetch_all(found):
     todo = [(cid, v) for cid, vs in found.items() for v in vs if not (RAW / cid / f"{v['id']}.json").exists()]
     print(f"\n{len(todo)} transcripts to fetch")
     ok = fail = 0
-    for i, (cid, v) in enumerate(todo, 1):
+    blocks = 0  # consecutive IP blocks
+    queue = list(enumerate(todo, 1))
+    while queue:
+        i, (cid, v) = queue.pop(0)
         out = RAW / cid / f"{v['id']}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -108,13 +113,21 @@ def fetch_all(found):
             laughs = sum(len(re.findall(r"\[(laughter|laughs|applause|audience laughing)\]", s["text"], re.I)) for s in data["segments"])
             out.write_text(json.dumps({**v, "comic": cid, **data, "laugh_tags": laughs}, ensure_ascii=False), encoding="utf-8")
             ok += 1
-            print(f"[{i}/{len(todo)}] ok   {cid:18} {v['id']} {data['lang']:5} laughs={laughs:3}  {v['title'][:50]}")
+            blocks = 0
+            print(f"[{i}/{len(todo)}] ok   {cid:18} {v['id']} {data['lang']:5} laughs={laughs:3}  {v['title'][:50]}", flush=True)
         except Exception as e:
-            fail += 1
-            print(f"[{i}/{len(todo)}] FAIL {cid:18} {v['id']} {type(e).__name__}")
             if "IpBlocked" in type(e).__name__ or "RequestBlocked" in type(e).__name__:
-                print("YouTube is blocking requests from this IP. Stopping; rerun later to resume.")
-                break
+                # YouTube rate-limits this IP for a while. Be patient instead of quitting: wait, then retry the same video.
+                blocks += 1
+                if blocks > BLOCK_RETRIES:
+                    print(f"Blocked {blocks} times in a row. Stopping; rerun later to resume.", flush=True)
+                    break
+                print(f"[{i}/{len(todo)}] blocked by YouTube ({blocks}/{BLOCK_RETRIES}); waiting {BLOCK_WAIT_MIN} min, then retrying...", flush=True)
+                queue.insert(0, (i, (cid, v)))
+                time.sleep(BLOCK_WAIT_MIN * 60)
+                continue
+            fail += 1
+            print(f"[{i}/{len(todo)}] FAIL {cid:18} {v['id']} {type(e).__name__}", flush=True)
         time.sleep(random.uniform(15, 30))  # slower after an IP block on 22 Nov at ~20 fetches
     print(f"\ndone: {ok} ok, {fail} failed")
 

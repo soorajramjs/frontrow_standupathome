@@ -67,11 +67,12 @@ Every reply comes from the first step that has one:
 | Step | What happens | Where |
 |---|---|---|
 | 1. Safety | Real distress gets a helpline, never a joke | `lib/match.ts` |
-| 2. Fresh AI | One call to the Inference Switchboard, which picks a free provider (Groq, Gemini, Cloudflare, OpenRouter) with room. If they're all full, the app waits a minute and uses the line bank | `lib/providers.ts` |
-| 3. Line bank, by meaning | Your browser turns the message into a meaning vector; the server finds the closest line in that comic's voice you haven't seen | `lib/semantic.ts` |
-| 4. Hand-written lines, by words | The last resort, e.g. an old phone that can't run the model | `lib/library.ts` |
+| 2. Writers' room (AI) | One structured call to the Inference Switchboard: the comic reads your turn, notes new facts about you for callbacks, sketches three angles, then writes the best line. A plain AI call is the backup | `app/api/reply/route.ts`, `lib/providers.ts` |
+| 3. Recovery lines | Hand-written comebacks for heckles ("not funny"), laughs and one-word answers, per persona | `lib/turns.ts` |
+| 4. Line bank, by meaning | Your browser turns the message into a meaning vector; the server finds the closest line in that comic's voice you haven't seen | `lib/semantic.ts` |
+| 5. Hand-written lines, by words | The last resort, e.g. an old phone that can't run the model | `lib/library.ts` |
 
-Warm-up questions and topic openers come from each persona. `lib/beats.ts` decides whether the comic asks first or lands a joke.
+Every message is read as one of five turn types (heckle, laugh, question, one-word answer, or new info), and the comic responds to that, not just to the words. A heckle always gets acknowledged and a fresh angle, never a repeat. Facts you share (your job, your city, your manager who calls on Sundays) are kept for callbacks for the rest of the chat. Warm-up questions and topic openers come from each persona; `lib/beats.ts` paces asking versus joking.
 
 ## What you get
 

@@ -87,6 +87,9 @@ export function ChatRoom({personaId}: {personaId: string}) {
       });
       const data = await res.json();
       if (data.beat) setBeats((b) => [...b, data.beat].slice(-8));
+      // Facts the AI noticed (e.g. "works at a bank"), kept for callbacks later in the chat.
+      if (Array.isArray(data.facts) && data.facts.length)
+        setFacts((f) => [...f, ...data.facts.filter((x: string) => !f.includes(x))].slice(-8));
       if (data.id) markSeen(data.id);
       reply = data.reply ?? '… I had something. It left. Like your ex.';
     } catch {}

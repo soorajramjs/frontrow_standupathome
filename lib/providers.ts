@@ -27,7 +27,7 @@ type ChatMessage = {role: string; content: string};
 export async function chat(
   messages: ChatMessage[],
   accept: (raw: string) => string | null,
-  opts: {maxTokens?: number; temperature?: number; totalMs?: number} = {},
+  opts: {maxTokens?: number; temperature?: number; totalMs?: number; lane?: string; json?: boolean} = {},
 ): Promise<{text: string; provider: string; model: string} | null> {
   if (!anyAvailable()) return null;
   const deadline = Date.now() + (opts.totalMs ?? 15000);
@@ -43,8 +43,9 @@ export async function chat(
         signal: controller.signal,
         headers: {Authorization: `Bearer ${KEY()}`, 'Content-Type': 'application/json'},
         body: JSON.stringify({
-          model: LANE(),
+          model: opts.lane ?? LANE(),
           messages,
+          ...(opts.json ? {response_format: {type: 'json_object'}} : {}),
           // Several free models "think" before answering and spend tokens on it, so leave plenty of room.
           max_tokens: Math.max(opts.maxTokens ?? 0, 900),
           temperature: opts.temperature ?? 0.95,

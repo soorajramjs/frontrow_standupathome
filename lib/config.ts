@@ -7,4 +7,4 @@ export const CREDIT_LINE =
 
 // How many AI-written replies one visitor gets per day before the app
 // quietly switches to the hand-written library. Keeps free API quotas alive.
-export const AI_REPLIES_PER_VISITOR_PER_DAY = 15;
+export const AI_REPLIES_PER_VISITOR_PER_DAY = 40;
