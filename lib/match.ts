@@ -134,7 +134,7 @@ export function examplesFor(persona: PersonaId, text: string, n = 5): string[] {
 }
 
 const DISTRESS =
-  /\b(kill myself|end it all|suicid|want to die|wanna die|self[- ]?harm|hurt myself|no reason to live|cut myself|being abused)\b/i;
+  /\b(kill myself|end it all|suicid\w*|want to die|wanna die|self[- ]?harm|hurt myself|no reason to live|cut myself|being abused)\b/i;
 
 export const isDistress = (text: string) => DISTRESS.test(text);
 
