@@ -1,7 +1,7 @@
 // One place to rename the app and change the credit line.
 export const APP_NAME = 'Front Row';
 export const APP_TAGLINE = 'Six comics. One empty chair. Yours.';
-export const BYLINE = 'By Sooraj';
+export const BYLINE = 'By Sooraj Ram';
 export const CREDIT_LINE =
   'Generated basis my improv lines I recorded & others online. All personas are parodies.';
 
