@@ -9,7 +9,7 @@ import {anyAvailable, chat} from '@/lib/providers';
 
 // Where a reply comes from, in order:
 //   1. safety: real distress gets a helpline, never a joke
-//   2. fresh AI, from a chain of free providers (lib/providers.ts), while their daily allowances last
+//   2. fresh AI via the Inference Switchboard (lib/providers.ts), while free providers have room
 //   3. the line bank, picked by MEANING: the browser embeds the message (all-MiniLM-L6-v2) and we find the
 //      closest unseen line in this comic's voice (lib/semantic.ts)
 //   4. hand-written lines picked by words, the last resort (e.g. an old phone that can't run the embedder)

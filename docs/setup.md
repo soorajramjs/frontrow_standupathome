@@ -17,24 +17,19 @@ It works without any keys: replies then come from the line bank and the hand-wri
 
 ## Turn on AI replies
 
+Fresh AI replies come from the [Inference Switchboard](https://github.com/soorajramplum-netizen/inference-switchboard): one endpoint that routes each call to a free provider (Groq, Gemini, Cloudflare, OpenRouter) with room left. It holds the provider keys, tracks quotas, and emails alerts. This app only needs three settings.
+
 Copy `.env.example` to `.env.local` and fill it in. Never commit real keys (`.gitignore` keeps `.env*` off GitHub, except `.env.example`).
 
-The AI chain lives in `lib/providers.ts`. All five providers speak the same OpenAI-style chat API:
+| Setting | What it is |
+|---|---|
+| `SWITCHBOARD_URL` | The switchboard's address, e.g. `https://inference-switchboard.vercel.app/v1` |
+| `SWITCHBOARD_KEY` | This app's key. In the switchboard folder: `npm run new-app-key -- frontrow`, then `npm run sync-keys -- APP_KEYS` |
+| `SWITCHBOARD_LANE` | Optional: `smart` (default), `fast`, `long` or `json` |
 
-| Provider | Get a key | Settings |
-|---|---|---|
-| OpenRouter | https://openrouter.ai/keys (free models end in `:free`: https://openrouter.ai/models?max_price=0) | `OPENROUTER_API_KEY`, `OPENROUTER_MODELS`, `OPENROUTER_DAILY_BUDGET` (default 45) |
-| Google AI Studio (Gemini) | https://aistudio.google.com/apikey | `GEMINI_API_KEY`, `GEMINI_MODELS`, `GEMINI_DAILY_BUDGET` (default 200) |
-| Groq | https://console.groq.com/keys | `GROQ_API_KEY`, `GROQ_MODELS`, `GROQ_DAILY_BUDGET` (default 200) |
-| Cerebras | https://cloud.cerebras.ai | `CEREBRAS_API_KEY`, `CEREBRAS_MODELS`, `CEREBRAS_DAILY_BUDGET` (default 200) |
-| Mistral | https://console.mistral.ai | `MISTRAL_API_KEY`, `MISTRAL_MODELS`, `MISTRAL_DAILY_BUDGET` (default 100) |
-
-- **Switch a provider on** by filling both its key and its models (comma-separated). Leave either empty and it's skipped.
-- **Order:** `AI_PROVIDER_ORDER` (e.g. `groq,gemini,openrouter`) puts the biggest free allowance first. Providers not listed come after, in the order above.
-- **Busy or used up:** a busy model is skipped; a provider whose daily allowance is used up is skipped until tomorrow. The daily counters live in memory, so they reset when Vercel recycles the function. Good enough as a guard rail.
-- **Relevance check:** each AI reply must reuse a word from what the user typed (or be a short reply to a short message), or it's thrown away.
-- **OpenRouter limits:** about 50 free requests a day without credits (about 1,000 after a one-time $10 top-up).
-- **One key per provider.** Several accounts on the same provider usually breaks their terms, so the chain doesn't support that.
+- **Busy:** if every free provider is full, the switchboard answers HTTP 503. The app then skips AI for a minute and uses the line bank.
+- **Relevance check:** each AI reply must reuse a word from what the user typed (or be a short reply to a short message). Otherwise it asks again, up to 3 times within 15 seconds; the switchboard rotates models, so a retry often lands on a different one.
+- **Usage:** Front Row's calls, tokens and busy counts show up as their own project on the switchboard's dashboard.
 
 Two more settings sit in `lib/config.ts`:
 
@@ -46,7 +41,7 @@ Two more settings sit in `lib/config.ts`:
 From `app/api/reply/route.ts`, in order:
 
 1. **Safety first:** messages that show real distress get a helpline, never a joke.
-2. **Fresh AI from the chain of free providers**, while their daily allowances last (see above).
+2. **Fresh AI through the Inference Switchboard**, while free providers have room (see above).
 3. **The line bank, picked by meaning** (`lib/semantic.ts`): the visitor's browser runs all-MiniLM-L6-v2 (Hugging Face, ~23 MB, cached after the first visit) to turn the message into a meaning vector; the server finds the closest line in that comic's voice that this visitor hasn't seen before. Seen lines are remembered in the browser, across visits, so jokes don't repeat. Used for joke beats only.
 4. **Hand-written lines picked by words**, the last resort (e.g. an old phone that can't run the model).
 
@@ -56,7 +51,7 @@ Warm-up questions and topic openers come from each persona (`lib/personas.ts`); 
 
 1. Create an empty GitHub repo and push this folder.
 2. On vercel.com: Add New > Project > import the repo (framework: Next.js, no changes needed).
-3. Add the environment variables from `.env.example` (optional) under Project > Settings > Environment Variables, then Deploy.
+3. Add `SWITCHBOARD_URL`, `SWITCHBOARD_KEY` and optionally `SWITCHBOARD_LANE` under Project > Settings > Environment Variables, then Deploy.
 
 ## Growing the line bank (run at night)
 

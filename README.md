@@ -14,7 +14,7 @@
 
 <p align="center">
   <b>Random jokes and private crowdwork with five comedy personas.</b><br>
-  Fresh AI from a chain of free providers, and a line bank picked by meaning when the AI runs out.
+  Fresh AI through the Inference Switchboard, and a line bank picked by meaning when the AI runs out.
 </p>
 
 <p align="center">
@@ -40,9 +40,9 @@ It's built with Next.js and Meta's [Astryx](https://github.com/meta/astryx) desi
 
 The jokes aren't the interesting part. The plumbing is.
 
-A chain of free AI providers that skips whoever is busy. A line bank searched by meaning, right in the visitor's browser, with no API and no rate limit. A last-resort fallback so it never goes quiet.
+Fresh AI from the [Inference Switchboard](https://github.com/soorajramplum-netizen/inference-switchboard), which routes each call to whichever free provider has room. A line bank searched by meaning, right in the visitor's browser, with no API and no rate limit. A last-resort fallback so it never goes quiet.
 
-Fork it, add your own free keys (or none), and swap in your own comics.
+Fork it, point it at your own switchboard (or none), and swap in your own comics.
 
 ## Caveats
 
@@ -67,7 +67,7 @@ Every reply comes from the first step that has one:
 | Step | What happens | Where |
 |---|---|---|
 | 1. Safety | Real distress gets a helpline, never a joke | `lib/match.ts` |
-| 2. Fresh AI | OpenRouter, Gemini, Groq, Cerebras or Mistral, whichever have a key. A busy model is skipped; a used-up provider is skipped until tomorrow | `lib/providers.ts` |
+| 2. Fresh AI | One call to the Inference Switchboard, which picks a free provider (Groq, Gemini, Cloudflare, OpenRouter) with room. If they're all full, the app waits a minute and uses the line bank | `lib/providers.ts` |
 | 3. Line bank, by meaning | Your browser turns the message into a meaning vector; the server finds the closest line in that comic's voice you haven't seen | `lib/semantic.ts` |
 | 4. Hand-written lines, by words | The last resort, e.g. an old phone that can't run the model | `lib/library.ts` |
 
@@ -80,7 +80,7 @@ Warm-up questions and topic openers come from each persona. `lib/beats.ts` decid
 | **Random joke** | A joke card on the home page, from the pool in `public/pool/jokes.json` |
 | **Private crowdwork** | Pick a comic and a topic; it asks questions, then roasts what you said |
 | **Five personas** | Dr. House, Checkmate, Out of Office, No Filter, Smart Alec, each with its own voice, openers and avatar |
-| **Free AI chain** | Five free providers, tried in the order you set, with a daily budget for each |
+| **Free AI via the switchboard** | No provider keys in this app: one endpoint handles fallback, quotas and alerts, and shows Front Row's usage on its dashboard |
 | **Meaning search in the browser** | all-MiniLM-L6-v2 runs on the visitor's device. Free, no API, no rate limit |
 | **No repeats** | Lines you've seen are remembered in the browser, across visits |
 | **Safety first** | A helpline (Tele-MANAS, iCall, findahelpline.com) instead of a joke when it matters |
@@ -96,9 +96,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For AI replies, copy `.env.example` to `.env.local` and fill it in.
+Open http://localhost:3000. For AI replies, copy `.env.example` to `.env.local` and add your switchboard app key.
 
-The [setup guide](docs/setup.md) covers providers, deploying to Vercel, growing the line bank and the data pool.
+The [setup guide](docs/setup.md) covers the switchboard, deploying to Vercel, growing the line bank and the data pool.
 
 ## Files that matter
 
@@ -108,7 +108,7 @@ The [setup guide](docs/setup.md) covers providers, deploying to Vercel, growing 
 | `app/chat/[persona]/chat-room.tsx` | The chat window |
 | `app/api/reply/route.ts` | Reply API: safety, AI, line bank, library fallback |
 | `lib/personas.ts` | The five personas: voice, opener, avatar |
-| `lib/providers.ts` | The chain of free AI providers |
+| `lib/providers.ts` | The call to the Inference Switchboard |
 | `lib/semantic.ts` · `lib/embed-client.ts` | Meaning search: on the server and in the browser |
 | `lib/library.ts` | Original jokes and comebacks |
 | `lib/match.ts` | Topic detection, word pick-up, safety check |
