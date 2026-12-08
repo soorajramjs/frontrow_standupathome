@@ -97,6 +97,7 @@ python scripts/pool/export.py          # writes public/pool/jokes.json and lib/p
 
 - **More jokes or comebacks:** add lines to `lib/library.ts` (`{thing}` = the user's own words).
 - **Transcripts:** run `scripts/collect.bat` (it calls `scripts/collect.py`). They land in the workbench `data/raw/` (kept off GitHub) and are mined for new library lines, never served word for word.
+- **Reviewing transcripts:** `python scripts/mine/prep.py` turns new transcripts into timestamped text; moments are then picked per video following `scripts/mine/MINING_BRIEF.md` (into `data/mine/moments/`); `python scripts/mine/build_sheet.py` builds `data/mine/FrontRow Transcript Review.xlsx` (a Keep / Drop tab per persona). Re-building keeps earlier Keep / Drop choices. For unattended collection, Task Scheduler runs `scripts/collect_auto.cmd`.
 - **Personas:** voice, opener, topic openers, follow-ups and avatar live in `lib/personas.ts`. Design notes are in [`personas.md`](personas.md).
 
 ## Theme
