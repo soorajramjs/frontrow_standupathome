@@ -1,0 +1,43 @@
+.banner {
+  display: grid;
+  gap: 6px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fdf3d6;
+  background:
+    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 190, 110, 0.28), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='66'%3E%3Cg fill='%232b1510'%3E%3Crect y='30' width='96' height='3'/%3E%3Crect y='63' width='96' height='3'/%3E%3Crect x='93' y='0' width='3' height='33'/%3E%3Crect x='45' y='33' width='3' height='33'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 96px 66px,
+    linear-gradient(#6b3322, #3d1c12);
+  box-shadow: 6px 6px 0 #d61f69;
+  transition: transform 0.15s ease;
+}
+.banner:hover { transform: translate(-2px, -2px); }
+.banner:active { transform: translate(2px, 2px); }
+.kicker {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ffd9a0;
+}
+.title {
+  font-family: 'Bowlby One SC', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.05;
+  color: #ffe3ee;
+  text-shadow: 0 0 4px #fff, 0 0 12px #d61f69;
+}
+.meta { font-weight: 600; opacity: 0.85; }
+.cta {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #d61f69;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

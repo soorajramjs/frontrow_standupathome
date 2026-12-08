@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase B · The Set List</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --desk:#2c2118; --pad:#fbeb8f; --padline:#9fb7d9; --red:#d24b3e; --ink:#1d1a2e; --card:#fffdf6; --pink:#d61f69; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { min-height:100%; background:var(--desk); color:var(--ink); font-family:"Courier Prime",monospace; }
+  body { background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px),
+      radial-gradient(ellipse at 30% 20%, #4a3727, #241a12 70%);
+    min-height:100vh; padding:5vh 4vw 120px; display:grid; grid-template-columns:minmax(220px,300px) 1fr; gap:4vw; align-items:start; }
+
+  /* legal pad set list */
+  .pad { background:var(--pad); padding:46px 20px 30px 52px; position:relative; transform:rotate(-2.2deg); box-shadow:0 12px 24px rgba(0,0,0,.45);
+    background-image:linear-gradient(90deg, transparent 38px, var(--red) 38px 40px, transparent 40px), repeating-linear-gradient(transparent 0 33px, var(--padline) 33px 34px);
+    background-color:var(--pad); }
+  .pad::before { content:""; position:absolute; top:0; left:0; right:0; height:26px; background:#7a1f1b; }
+  .pad h2 { font:700 30px "Caveat"; margin:-8px 0 6px; }
+  .pad ol { list-style:none; padding:0; font:600 25px/34px "Caveat"; }
+  .pad li { position:relative; color:#3b3550; }
+  .pad li.done { color:#8a8270; text-decoration:line-through 2px; }
+  .pad li.now::before { content:""; position:absolute; left:-12px; right:-6px; top:2px; bottom:0; border:2.5px solid var(--pink); border-radius:50% 46% 52% 44%; transform:rotate(-2deg); }
+  .pad .tally { position:absolute; left:6px; font:700 22px "Caveat"; color:var(--pink); }
+  .coffee { position:absolute; right:-40px; bottom:-50px; width:120px; height:120px; border-radius:50%; border:7px solid rgba(110,64,30,.35); filter:blur(.6px); pointer-events:none; }
+
+  /* index card */
+  .stack { position:relative; min-height:60vh; }
+  .card { position:relative; background:var(--card); min-height:52vh; padding:62px 7% 40px; box-shadow:0 16px 30px rgba(0,0,0,.5);
+    background-image:linear-gradient(transparent 50px, var(--red) 50px 52px, transparent 52px), repeating-linear-gradient(transparent 0 37px, #b9cde8 37px 38px);
+    background-position:0 0, 0 22px; transform:rotate(.6deg); }
+  .card.slide { animation:slide .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes slide { from { transform:translateX(60vw) rotate(8deg); opacity:0 } }
+  .card .who { position:absolute; top:12px; left:7%; font:700 28px "Caveat"; color:var(--pink); }
+  .card .role { position:absolute; top:22px; right:7%; font:800 11px "Sofia Sans Condensed"; letter-spacing:.2em; text-transform:uppercase; color:#8f8a7a; }
+  .clip { position:absolute; top:-26px; right:9%; width:78px; transform:rotate(6deg); }
+  .clip img { width:78px; height:78px; background:#fff; border:3px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,.35); }
+  .clip::after { content:""; position:absolute; top:-12px; left:30px; width:18px; height:50px; border:3px solid #9aa3ad; border-radius:10px; }
+  .lines p { font-size:clamp(18px,2.2vw,24px); line-height:38px; margin:0; }
+  .lines p.punch { font-weight:700; }
+  .lines p.punch::after { content:" ✓"; color:var(--red); font-family:"Caveat"; font-size:1.3em; }
+  .lines p.old { color:#8b8679; }
+  .caret { display:inline-block; width:.55em; height:1em; background:var(--ink); vertical-align:-2px; animation:blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0 } }
+
+  .stamp { position:absolute; font:800 36px "Sofia Sans Condensed"; color:var(--pink); border:4px solid var(--pink); padding:2px 12px; border-radius:6px; opacity:.85; transform:rotate(-14deg); pointer-events:none; animation:stamp .3s ease-out; mix-blend-mode:multiply; }
+  @keyframes stamp { from { transform:scale(1.8) rotate(-14deg); opacity:0 } }
+
+  .ask { display:none; margin-top:18px; gap:10px; }
+  .ask.on { display:flex; }
+  .ask input { flex:1; font:700 26px "Caveat"; border:0; border-bottom:2px solid var(--ink); background:transparent; padding:4px 2px; outline:none; }
+  .ask button { font:800 14px "Sofia Sans Condensed"; letter-spacing:.12em; background:var(--ink); color:#fff; border:0; padding:0 16px; cursor:pointer; }
+
+  .ctl { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px; align-items:center; padding:14px 4vw; background:rgba(20,14,10,.9); }
+  .ctl button { font:800 13px "Sofia Sans Condensed"; letter-spacing:.12em; text-transform:uppercase; border:2px solid #fbeb8f; background:transparent; color:#fbeb8f; padding:9px 14px; cursor:pointer; }
+  .ctl .ha { background:var(--pink); border-color:var(--pink); color:#fff; font-size:16px; padding:10px 22px; }
+  .ctl .bar { flex:1; height:6px; background:rgba(255,255,255,.12); } .ctl .bar i { display:block; height:100%; width:0; background:#fbeb8f; }
+
+  .doors { position:fixed; inset:0; z-index:10; display:grid; place-items:center; background:rgba(20,14,10,.8); }
+  .doors .card { min-height:0; width:min(460px,90vw); padding:64px 34px 30px; text-align:left; }
+  .doors h1 { font:700 40px/1 "Caveat"; }
+  .doors p { font-size:17px; line-height:38px; }
+  .doors button { margin-top:10px; font:800 17px "Sofia Sans Condensed"; letter-spacing:.12em; background:var(--pink); color:#fff; border:0; padding:13px 22px; cursor:pointer; }
+  .tag { position:fixed; top:12px; right:12px; z-index:20; font:700 11px sans-serif; letter-spacing:.1em; color:#fff; background:#000a; padding:4px 8px; border-radius:4px; }
+  @media (max-width:760px){
+    body{grid-template-columns:1fr; padding-top:6vh; gap:22px}
+    .pad{transform:rotate(-1deg); padding:34px 14px 8px 48px; background-image:linear-gradient(90deg, transparent 38px, var(--red) 38px 40px, transparent 40px)}
+    .pad::before{height:18px}
+    .pad h2{font-size:22px; margin:-6px 0 2px}
+    .pad ol{display:flex; flex-wrap:wrap; gap:2px 16px; font-size:20px; line-height:28px}
+    .pad .tally{position:static; margin-right:4px}
+    .card{min-height:48vh; padding-top:58px}
+    .card .role{display:none}
+    .coffee{display:none} }
+</style>
+</head>
+<body>
+<div class="tag">OPTION B · THE SET LIST</div>
+<aside class="pad"><h2>Showcase · Weddings</h2><ol id="list"></ol><div class="coffee"></div></aside>
+<section class="stack">
+  <div class="card" id="card">
+    <div class="who" id="who"></div><div class="role" id="role"></div>
+    <div class="clip"><img id="av" alt=""></div>
+    <div class="lines" id="lines"></div>
+    <div class="ask" id="ask"><input id="ans" autocomplete="off"><button id="send">Tell them</button></div>
+  </div>
+</section>
+<div class="ctl"><button class="ha" id="ha">Ha!</button><button id="pause">Pause</button><button id="spd">1×</button><button id="skip">Next act</button><div class="bar"><i id="bar"></i></div></div>
+<div class="doors" id="doors"><div class="card">
+  <h1>Front Row Showcase</h1>
+  <p>Weddings week · 6 minutes · 5 comics<br>You're in the front row. Someone may talk to you.</p>
+  <button id="go">Start the show</button>
+</div></div>
+<script src="show.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const tallies = {};
+$("list").innerHTML = SHOW.segments.map((s,i)=>`<li id="li${i}">${s.role==="Your host"?"Open":s.role==="Closing"?"Close":s.name}</li>`).join("");
+let cur = 0;
+function typeInto(p, text){ return new Promise(res=>{ let i=0; const c=document.createElement("span"); c.className="caret";
+  const t=setInterval(()=>{ p.textContent=text.slice(0,++i); p.appendChild(c); if(i>=text.length){ clearInterval(t); setTimeout(()=>c.remove(),400); res(); } }, 18); }); }
+window.SKIN = {
+  start(){ $("doors").remove(); },
+  async segment(seg,i){
+    if (i>0) { $("li"+(i-1)).classList.replace("now","done"); }
+    $("li"+i).classList.add("now"); cur = i;
+    const card=$("card"); card.classList.remove("slide"); void card.offsetWidth; card.classList.add("slide");
+    $("who").textContent=seg.name; $("role").textContent=seg.role; $("av").src=`../../public/avatars/${seg.who}.svg`;
+  },
+  clear(){ $("lines").innerHTML=""; document.querySelectorAll(".stamp").forEach(s=>s.remove()); },
+  line(l){
+    const box=$("lines"); [...box.children].forEach(p=>p.classList.add("old"));
+    const p=document.createElement("p"); if(l.punch) p.className="punch"; box.appendChild(p); typeInto(p,l.text);
+  },
+  laugh(kind){
+    tallies[cur]=(tallies[cur]||0)+(kind==="big"?2:1);
+    const li=$("li"+cur); let t=li.querySelector(".tally"); if(!t){ t=document.createElement("span"); t.className="tally"; li.prepend(t); t.style.left="-46px"; }
+    t.textContent="|".repeat(Math.min(tallies[cur],8));
+  },
+  ask(q,seg,ph){
+    this.line({text:q});
+    return new Promise(res=>{ const a=$("ask"), inp=$("ans"); inp.placeholder=ph||""; inp.value=""; a.classList.add("on"); setTimeout(()=>inp.focus(),60);
+      const done=()=>{ a.classList.remove("on"); res(inp.value); }; $("send").onclick=done; inp.onkeydown=e=>{ if(e.key==="Enter") done(); }; });
+  },
+  progress(p){ $("bar").style.width=(p*100)+"%"; },
+  paused(p){ $("pause").textContent=p?"Play":"Pause"; },
+  end(){ $("li"+cur).classList.replace("now","done"); this.line({text:"— end of set. New list next week.", punch:false}); },
+};
+$("go").onclick=Player.start;
+$("pause").onclick=()=>{ Player.toggle(); SKIN.paused(Player.isPaused()); };
+$("spd").onclick=()=>{ $("spd").textContent=Player.speed()+"×"; };
+$("skip").onclick=Player.skip;
+$("ha").onclick=()=>{ SKIN.laugh("mid"); const s=document.createElement("div"); s.className="stamp"; s.textContent="HA!";
+  s.style.left=(15+Math.random()*60)+"%"; s.style.top=(20+Math.random()*55)+"%"; $("card").appendChild(s); };
+</script>
+</body>
+</html>

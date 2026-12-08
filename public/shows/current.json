@@ -1,0 +1,70 @@
+{
+  "id": "sample-weddings",
+  "title": "The Front Row Showcase",
+  "theme": "Weddings",
+  "runtime": "Sample show",
+  "edition": "Sample lineup",
+  "segments": [
+    {
+      "persona": "wit",
+      "role": "Your host",
+      "lines": [
+        {"t": "Good evening, front row. Phones on silent, opinions on loud."},
+        {"t": "Tonight's theme is weddings."},
+        {"t": "The only event where you spend forty lakh so six hundred people can complain about the paneer.", "punch": true, "react": "big"},
+        {"t": "Our first act diagnoses strangers for fun. Please welcome Dr. House."}
+      ]
+    },
+    {
+      "persona": "house",
+      "role": "Act 1",
+      "lines": [
+        {"t": "Weddings. Let's do a differential."},
+        {"t": "Patient plans a single day for two years, cries at the venue, and remembers none of it."},
+        {"t": "That's not love. That's a hostage situation with a DJ.", "punch": true, "react": "big"},
+        {"t": "The groom says it's the happiest day of his life."},
+        {"t": "He said that about three IPL finals. Everybody lies.", "punch": true, "react": "mid"}
+      ]
+    },
+    {
+      "persona": "checkmate",
+      "role": "Act 2",
+      "lines": [
+        {"t": "I like weddings."},
+        {"t": "…", "beat": true},
+        {"t": "Mostly when they're someone else's.", "punch": true, "react": "mid"},
+        {"t": "Arranged marriage is chess where both families play,"},
+        {"t": "and the two pieces on the board aren't allowed to move.", "punch": true, "react": "big"}
+      ]
+    },
+    {
+      "persona": "nofilter",
+      "role": "Act 3 · crowdwork",
+      "lines": [
+        {"t": "Okay. Front row. Yes, you."},
+        {"ask": "What do you do for work?", "placeholder": "e.g. product manager"},
+        {"crowd": true, "t": "A {answer}. On a weeknight. At a wedding-themed comedy show. Alone."},
+        {"crowd": true, "t": "The {answer} thing is going great, then.", "punch": true, "react": "big"}
+      ]
+    },
+    {
+      "persona": "corporate",
+      "role": "Act 4",
+      "lines": [
+        {"t": "Wedding invites now come with a save-the-date, a save-the-sangeet and a save-the-mehendi."},
+        {"t": "That's not an invitation. That's a sprint plan.", "punch": true, "react": "mid"},
+        {"t": "The RSVP asks, 'Will you attend?'"},
+        {"t": "In my company, 'maybe' means yes, but late, and only for lunch.", "punch": true, "react": "big"}
+      ]
+    },
+    {
+      "persona": "wit",
+      "role": "Closing",
+      "lines": [
+        {"t": "That's our show."},
+        {"callback": true, "t": "Big hand for our {answer} in the front row. Very brave. Very single.", "punch": true, "react": "big"},
+        {"t": "And go easy on the paneer. Good night!"}
+      ]
+    }
+  ]
+}

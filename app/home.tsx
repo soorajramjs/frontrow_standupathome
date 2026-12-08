@@ -18,6 +18,7 @@ import {ArrowPathIcon, FaceSmileIcon} from '@heroicons/react/24/outline';
 import {PERSONAS} from '@/lib/personas';
 import {JOKES} from '@/lib/library';
 import {TOPICS} from '@/lib/topics';
+import {ShowcaseBanner} from './showcase/banner';
 
 // Home sets get one extra topic the chat comics don't do.
 const SET_TOPICS = [...TOPICS, {id: 'puns', label: 'Bad puns', pool: ['puns']}];
@@ -105,6 +106,8 @@ export function Home() {
             </Text>
           </HStack>
         </VStack>
+
+        <ShowcaseBanner />
 
         <Card elevation="med">
           <VStack gap={4}>

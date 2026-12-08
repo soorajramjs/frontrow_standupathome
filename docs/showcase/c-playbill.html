@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase C · Sticker Playbill</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Sofia+Sans:wght@500;700;800&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fdf3d6; --butter:#ffe27a; --ink:#2a261d; --pink:#d61f69; --green:#00482d; --red:#b8322a; --seat:#8e1f2c; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { min-height:100%; background:var(--cream); color:var(--ink); font-family:"Sofia Sans",sans-serif; overflow-x:hidden; }
+  body { background:radial-gradient(circle at 1px 1px, rgba(42,38,29,.12) 1px, transparent 1.5px) 0 0/18px 18px, var(--cream); min-height:100vh; }
+  .sticker { border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); border-radius:14px; }
+
+  /* marquee */
+  .marquee { margin:18px auto 0; width:min(900px,94vw); background:var(--red); color:var(--cream); padding:16px 26px; text-align:center; position:relative; }
+  .marquee::before, .marquee::after { content:""; position:absolute; left:10px; right:10px; height:10px;
+    background:radial-gradient(circle, #fff6c9 3.5px, #e9b84a 4px, transparent 5px) 0 0/22px 10px; animation:chase 1s steps(2) infinite; }
+  .marquee::before { top:4px } .marquee::after { bottom:4px }
+  @keyframes chase { 50% { background-position:11px 0 } }
+  .marquee h1 { font-family:"Bowlby One SC"; font-size:clamp(22px,4.4vw,44px); line-height:1.05; letter-spacing:.02em; }
+  .marquee p { font:800 12px "Sofia Sans Condensed"; letter-spacing:.3em; text-transform:uppercase; color:var(--butter); margin-top:4px; }
+
+  /* lineup strip */
+  .lineup { display:flex; justify-content:center; gap:clamp(6px,2vw,18px); margin:20px 0 6px; }
+  .lineup div { text-align:center; transition:.35s; opacity:.45; filter:grayscale(1); }
+  .lineup div.now { opacity:1; filter:none; transform:translateY(-6px) rotate(-4deg); }
+  .lineup div.done { opacity:.8; filter:none; }
+  .lineup img { width:clamp(40px,7vw,58px); height:clamp(40px,7vw,58px); background:#fff; display:block; border-radius:12px; border:3px solid var(--ink); }
+  .lineup span { font:800 10px "Sofia Sans Condensed"; letter-spacing:.08em; text-transform:uppercase; display:block; margin-top:4px; }
+
+  /* stage */
+  .stage { width:min(900px,94vw); margin:10px auto 0; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:end; min-height:44vh; padding-bottom:20px; }
+  .comic { text-align:center; }
+  .comic img { width:clamp(110px,18vw,170px); height:clamp(110px,18vw,170px); background:var(--butter); border-radius:22px; }
+  .comic.in img { animation:slap .5s cubic-bezier(.2,1.7,.4,1); }
+  @keyframes slap { from { transform:scale(.5) rotate(-20deg); opacity:0 } }
+  .nameplate { display:inline-block; margin-top:12px; background:var(--ink); color:var(--cream); font-family:"Bowlby One SC"; padding:6px 12px; border-radius:8px; transform:rotate(-2deg); }
+  .nameplate small { display:block; font:800 10px "Sofia Sans Condensed"; letter-spacing:.2em; color:var(--butter); text-transform:uppercase; }
+
+  .bubble { position:relative; background:#fff; padding:24px 28px; font-weight:800; font-size:clamp(20px,3.2vw,34px); line-height:1.18; min-height:4.2em; display:flex; align-items:center; text-wrap:balance; }
+  .bubble::before { content:""; position:absolute; left:-22px; bottom:28px; border:12px solid transparent; border-right:20px solid var(--ink); }
+  .bubble::after { content:""; position:absolute; left:-13px; bottom:31px; border:9px solid transparent; border-right:15px solid #fff; }
+  .bubble.punch { background:var(--butter); }
+  .bubble.punch::after { border-right-color:var(--butter); }
+  .bubble.in { animation:bump .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes bump { from { transform:scale(.96) } }
+  .history { font-size:15px; color:#7b715c; margin:0 0 10px 4px; min-height:1.3em; font-weight:700; }
+
+  .ask { display:none; margin-top:14px; gap:10px; }
+  .ask.on { display:flex; }
+  .ask input { flex:1; font:700 19px "Sofia Sans"; padding:12px 14px; background:#fff; outline:none; }
+  .ask button { font-family:"Bowlby One SC"; background:var(--pink); color:#fff; padding:0 18px; cursor:pointer; }
+
+  /* front row seats */
+  .row { position:fixed; left:0; right:0; bottom:0; height:120px; display:flex; justify-content:center; gap:10px; align-items:flex-end; pointer-events:none; }
+  .seat { width:clamp(52px,10vw,96px); height:86px; background:var(--seat); border:3px solid var(--ink); border-bottom:0; border-radius:26px 26px 0 0; position:relative; }
+  .seat.you { background:var(--pink); }
+  .seat.you::after { content:"YOU"; position:absolute; top:24px; left:0; right:0; text-align:center; font:800 13px "Sofia Sans Condensed"; letter-spacing:.2em; color:#fff; }
+  .pop { position:absolute; bottom:96px; font-family:"Bowlby One SC"; font-size:18px; padding:4px 10px; background:var(--butter); border:3px solid var(--ink); border-radius:10px; box-shadow:3px 3px 0 var(--ink); animation:float 1.6s ease-out forwards; white-space:nowrap; }
+  @keyframes float { 0%{ transform:translateY(10px) scale(.6); opacity:0 } 20%{ transform:none; opacity:1 } 100%{ transform:translateY(-50px) rotate(-8deg); opacity:0 } }
+
+  .ctl { position:fixed; right:14px; bottom:132px; display:flex; flex-direction:column; gap:8px; z-index:5; }
+  .ctl button { font:800 12px "Sofia Sans Condensed"; letter-spacing:.1em; text-transform:uppercase; background:#fff; padding:8px 12px; cursor:pointer; border-radius:10px; box-shadow:3px 3px 0 var(--ink); }
+  .ha { position:fixed; left:14px; bottom:132px; z-index:5; font-family:"Bowlby One SC"; font-size:22px; background:var(--pink); color:#fff; padding:12px 20px; cursor:pointer; border-radius:999px; }
+  .ha:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); }
+  .bar { position:fixed; left:0; right:0; bottom:0; height:6px; background:var(--ink); z-index:6; } .bar i { display:block; height:100%; width:0; background:var(--butter); }
+
+  .doors { position:fixed; inset:0; z-index:10; display:grid; place-items:center; background:rgba(42,38,29,.55); }
+  .bill { background:var(--cream); width:min(420px,90vw); padding:26px; text-align:center; transform:rotate(-1.5deg); }
+  .bill h2 { font-family:"Bowlby One SC"; font-size:34px; line-height:1; color:var(--red); }
+  .bill p { font-weight:700; margin:10px 0 16px; }
+  .bill ul { list-style:none; padding:0; margin:0 0 18px; font:800 13px "Sofia Sans Condensed"; letter-spacing:.14em; text-transform:uppercase; line-height:1.9; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); padding:8px 0; }
+  .bill button { font-family:"Bowlby One SC"; font-size:20px; background:var(--pink); color:#fff; padding:12px 24px; cursor:pointer; }
+  .tag { position:fixed; top:8px; left:8px; z-index:20; font:700 11px sans-serif; letter-spacing:.1em; color:#fff; background:#000a; padding:4px 8px; border-radius:4px; }
+  @media (max-width:640px){
+    body{padding-top:38px; padding-bottom:110px}
+    .stage{grid-template-columns:1fr; text-align:center; min-height:0}
+    .bubble{text-align:left} .bubble::before,.bubble::after{display:none}
+    .ctl{flex-direction:row; bottom:auto; top:6px; right:8px} .ctl button{padding:6px 8px}
+    .row{height:84px} .seat{height:60px; border-radius:20px 20px 0 0} .seat.you::after{top:14px}
+    .pop{bottom:66px}
+    .ha{bottom:18px; left:8px; font-size:18px; padding:10px 16px; z-index:7} }
+</style>
+</head>
+<body>
+<div class="tag">OPTION C · STICKER PLAYBILL</div>
+<header class="marquee sticker"><h1>The Front Row Showcase</h1><p>Weddings week · 6 min · 5 comics</p></header>
+<nav class="lineup" id="lineup"></nav>
+<main class="stage">
+  <div class="comic" id="comic"><img class="sticker" id="av" alt=""><br><div class="nameplate"><small id="role"></small><span id="name"></span></div></div>
+  <div>
+    <div class="history" id="hist"></div>
+    <div class="bubble sticker" id="bub"></div>
+    <div class="ask" id="ask"><input class="sticker" id="ans" autocomplete="off"><button class="sticker" id="send">Answer</button></div>
+  </div>
+</main>
+<div class="row" id="row"><div class="seat"></div><div class="seat"></div><div class="seat you"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div></div>
+<button class="ha sticker" id="ha">HA!</button>
+<div class="ctl"><button class="sticker" id="pause">Pause</button><button class="sticker" id="spd">1×</button><button class="sticker" id="skip">Next act</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="doors" id="doors"><div class="bill sticker">
+  <h2>Now Showing</h2><p>This week's showcase: Weddings · 6 minutes</p>
+  <ul><li>Host · Smart Alec</li><li>Dr. House</li><li>Checkmate</li><li>No Filter</li><li>Out of Office</li></ul>
+  <button class="sticker" id="go">Grab my seat</button>
+</div></div>
+<script src="show.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$("lineup").innerHTML = SHOW.segments.map((s,i)=>`<div id="lu${i}"><img src="../../public/avatars/${s.who}.svg" alt=""><span>${s.role==="Closing"?"Encore":s.name}</span></div>`).join("");
+const WORDS = { big:["HAHA!","DEAD.","OOF!","LOL"], mid:["heh","ha!","oof"] };
+function pop(text){ const seats=[...document.querySelectorAll(".seat")]; const s=seats[Math.floor(Math.random()*seats.length)];
+  const p=document.createElement("div"); p.className="pop"; p.textContent=text; s.appendChild(p); setTimeout(()=>p.remove(),1700); }
+window.SKIN = {
+  start(){ $("doors").remove(); },
+  async segment(seg,i){
+    document.querySelectorAll(".lineup div").forEach((d,j)=>{ d.className = j<i?"done":j===i?"now":""; });
+    $("av").src=`../../public/avatars/${seg.who}.svg`; $("name").textContent=seg.name; $("role").textContent=seg.role;
+    const c=$("comic"); c.classList.remove("in"); void c.offsetWidth; c.classList.add("in");
+  },
+  clear(){ $("bub").textContent=""; $("hist").textContent=""; },
+  line(l){
+    const b=$("bub"); if(b.textContent) $("hist").textContent = "“"+b.textContent+"”";
+    b.className="bubble sticker"+(l.punch?" punch":""); b.textContent=l.text; void b.offsetWidth; b.classList.add("in");
+  },
+  laugh(kind){ const n = kind==="big"?3:1; const w=WORDS[kind]||WORDS.mid; for(let i=0;i<n;i++) setTimeout(()=>pop(w[Math.floor(Math.random()*w.length)]), i*180); },
+  ask(q,seg,ph){
+    this.line({text:q});
+    return new Promise(res=>{ const a=$("ask"), inp=$("ans"); inp.placeholder=ph||""; inp.value=""; a.classList.add("on"); setTimeout(()=>inp.focus(),60);
+      const done=()=>{ a.classList.remove("on"); res(inp.value); }; $("send").onclick=done; inp.onkeydown=e=>{ if(e.key==="Enter") done(); }; });
+  },
+  progress(p){ $("bar").style.width=(p*100)+"%"; },
+  paused(p){ $("pause").textContent=p?"Play":"Pause"; },
+  end(){ document.querySelectorAll(".lineup div").forEach(d=>d.className="done"); this.line({text:"That's the show! New lineup next week.", punch:true}); this.laugh("big"); },
+};
+$("go").onclick=Player.start;
+$("pause").onclick=()=>{ Player.toggle(); SKIN.paused(Player.isPaused()); };
+$("spd").onclick=()=>{ $("spd").textContent=Player.speed()+"×"; };
+$("skip").onclick=Player.skip;
+$("ha").onclick=()=>pop("HA!");
+</script>
+</body>
+</html>
