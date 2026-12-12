@@ -8,7 +8,7 @@ const NAME = String.raw`([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})`;
 
 /**
  * The most specific thing the user mentioned, as it can be said back to them:
- *   "I work at CavinKare"   -> CavinKare
+ *   "I work at Acme Corp"   -> Acme Corp
  *   "I'm a data analyst"    -> a data analyst
  *   "I'm from Chennai"      -> Chennai
  *   "my manager hates me"   -> your manager
