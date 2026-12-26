@@ -102,7 +102,7 @@ export function Home() {
               {APP_TAGLINE}
             </Text>
             <Text type="large" color="accent" weight="semibold">
-              {BYLINE}
+              <a href="https://github.com/soorajramjs" target="_blank" rel="me noopener" style={{color: 'inherit', textDecoration: 'none'}}>{BYLINE}</a>
             </Text>
           </HStack>
         </VStack>
